@@ -1,9 +1,12 @@
-import 'dotenv/config';
-import mysql from 'mysql2/promise';
+ import mysql from 'mysql2/promise';
+import dotenv from 'dotenv';
 
+
+// Singleton para a conexão com o banco de dados
 class Database {
     static #instance = null;
     #pool = null;
+
 
     #createPool() {
         this.#pool = mysql.createPool({
@@ -20,21 +23,24 @@ class Database {
             }
         });
     }
+
+
     static getInstance() {
-        if (!Database.#instance) {//Caso não tenha/ não tenha criado
+        if (!Database.#instance) {
             Database.#instance = new Database();
             Database.#instance.#createPool();
         }
         return Database.#instance;
     }
 
+
     getPool() {
         return this.#pool;
     }
 }
 
-export const connection = Database.getInstance().getPool();
 
+export const connection = Database.getInstance().getPool();
 
 export async function initializeDatabase() {
     console.log("Inicializando o banco de dados e tabelas...");
